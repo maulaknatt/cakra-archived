@@ -50,7 +50,7 @@ export const FloatingGallery: React.FC = () => {
   const zoomProgress = clamp((1.0 - zoomScale) / 0.52, 0, 1);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#F8F9FA] bg-grain-light select-none flex items-center justify-center">
+    <div className="relative w-screen h-screen overflow-hidden bg-[#F8F9FA] bg-grain-light select-none touch-none flex items-center justify-center">
       {/* Background Soft Glow Flares */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] sm:w-[750px] sm:h-[750px] bg-gradient-to-tr from-red-500/10 via-amber-500/5 to-transparent rounded-full blur-[100px] sm:blur-[180px] pointer-events-none" />
 

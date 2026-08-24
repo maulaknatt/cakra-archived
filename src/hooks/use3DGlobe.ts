@@ -107,7 +107,17 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
       targetZoom.current = clamp(targetZoom.current + delta, 0.45, 1.6);
     };
 
-    // Touch Support
+    // Touch Support for Mobile Drag & Pinch Zoom
+    let initialTouchNorm = { x: 0, y: 0 };
+    let initialPinchDist = 0;
+    let initialPinchZoom = 1.0;
+
+    const getTouchDistance = (touches: TouchList) => {
+      const dx = touches[0].clientX - touches[1].clientX;
+      const dy = touches[0].clientY - touches[1].clientY;
+      return Math.hypot(dx, dy);
+    };
+
     const handleTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 1) {
         isDragging.current = true;
@@ -117,21 +127,39 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
           rotX: currentRotX.current,
           rotY: currentRotY.current
         };
+        initialTouchNorm = { ...mouseNormRef.current };
+      } else if (e.touches.length === 2) {
+        isDragging.current = false;
+        initialPinchDist = getTouchDistance(e.touches);
+        initialPinchZoom = targetZoom.current;
       }
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      if (isDragging.current && e.touches.length === 1) {
+      if (e.touches.length === 1 && isDragging.current) {
         const deltaX = e.touches[0].clientX - dragStart.current.x;
         const deltaY = e.touches[0].clientY - dragStart.current.y;
 
-        targetRotY.current = dragStart.current.rotY + deltaX * 0.4;
-        targetRotX.current = clamp(dragStart.current.rotX - deltaY * 0.4, -60, 60);
+        // 1. Pan 2D Camera on Touch Drag
+        mouseNormRef.current = {
+          x: clamp(initialTouchNorm.x - (deltaX / window.innerWidth) * 1.5, -0.6, 0.6),
+          y: clamp(initialTouchNorm.y - (deltaY / window.innerHeight) * 1.5, -0.6, 0.6)
+        };
+
+        // 2. Rotate 3D Globe on Touch Drag
+        targetRotY.current = dragStart.current.rotY + deltaX * 0.45;
+        targetRotX.current = clamp(dragStart.current.rotX - deltaY * 0.45, -60, 60);
+      } else if (e.touches.length === 2 && initialPinchDist > 0) {
+        // 3. Pinch to Zoom
+        const dist = getTouchDistance(e.touches);
+        const scaleFactor = dist / initialPinchDist;
+        targetZoom.current = clamp(initialPinchZoom * scaleFactor, 0.45, 1.6);
       }
     };
 
     const handleTouchEnd = () => {
       isDragging.current = false;
+      initialPinchDist = 0;
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
