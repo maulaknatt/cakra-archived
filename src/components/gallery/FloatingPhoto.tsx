@@ -86,9 +86,8 @@ export const FloatingPhoto: React.FC<FloatingPhotoProps> = React.memo(({
         left: `${posX}%`,
         top: `${posY}%`,
         zIndex: isHovered ? 99 : photo.zIndex,
-        transform: `translate3d(${transX}px, ${transY}px, ${transZ}px) rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${
-          isHovered ? 1.12 : 1
-        })`,
+        transform: `translate3d(${transX}px, ${transY}px, ${transZ}px) rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${isHovered ? 1.12 : 1
+          })`,
         transformStyle: 'preserve-3d',
         backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden',
