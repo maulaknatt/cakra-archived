@@ -20,15 +20,17 @@ export const FloatingGallery: React.FC = () => {
     zoomIn,
     zoomOut,
     toggle3DGlobe
-  } = use3DGlobe({ autoPanSpeed: 2.0 });
+  } = use3DGlobe({ autoPanSpeed: 1.8 });
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [sphereRadius, setSphereRadius] = useState(380);
 
-  // Generate hybrid photos (scattered landscape + 3D globe earth)
+  // Generate hybrid photos dynamically scaled for Mobile GPU vs Desktop GPU performance
   const hybridPhotos = useMemo(() => {
-    return generateHybridLayout(photosData, 42);
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const photoCount = isMobile ? 24 : 36;
+    return generateHybridLayout(photosData, photoCount);
   }, []);
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export const FloatingGallery: React.FC = () => {
 
     const timer = setTimeout(() => {
       setIsLoaded(true);
-    }, 200);
+    }, 150);
 
     return () => {
       window.removeEventListener('resize', handleResize);
@@ -55,8 +57,8 @@ export const FloatingGallery: React.FC = () => {
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-[#F8F9FA] bg-grain-light select-none touch-none flex items-center justify-center">
-      {/* Background Soft Glow Flares */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] sm:w-[750px] sm:h-[750px] bg-gradient-to-tr from-red-500/10 via-amber-500/5 to-transparent rounded-full blur-[100px] sm:blur-[180px] pointer-events-none" />
+      {/* Optimized Background Soft Glow Flares */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[600px] sm:h-[600px] bg-gradient-to-tr from-red-500/10 via-amber-500/5 to-transparent rounded-full blur-[60px] sm:blur-[120px] pointer-events-none" />
 
       {/* Central Brand Title & Logo Emblem - Positioned BEHIND the Photos (z-0) */}
       <div className="absolute inset-0 pointer-events-none z-0 flex flex-col items-center justify-center text-center p-4 sm:p-6">
@@ -111,7 +113,7 @@ export const FloatingGallery: React.FC = () => {
       >
         {/* Gallery Stage (Centered at 50vw, 50vh) */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vmax] h-[150vmax] transition-opacity duration-700 pointer-events-auto origin-center flex items-center justify-center"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vmax] h-[150vmax] transition-opacity duration-500 pointer-events-auto origin-center flex items-center justify-center"
           style={{
             transformStyle: 'preserve-3d',
             transform: `translate3d(${cameraX * (1 - zoomProgress)}px, ${cameraY * (1 - zoomProgress)}px, 0) rotateX(${rotX * zoomProgress}deg) rotateY(${rotY * zoomProgress}deg) scale(${zoomScale})`,

@@ -6,19 +6,29 @@ interface HybridGlobeOptions {
   easeFactor?: number;
 }
 
-export function use3DGlobe(options: HybridGlobeOptions = {}) {
-  const { autoPanSpeed = 2.0, easeFactor = 0.06 } = options;
+interface TransformState {
+  cameraX: number;
+  cameraY: number;
+  autoDriftX: number;
+  rotX: number;
+  rotY: number;
+  zoomScale: number;
+}
 
-  // 2D Camera Panning Coords
-  const [camera, setCamera] = useState({ x: 0, y: 0 });
-  const [autoDriftX, setAutoDriftX] = useState(0);
+export function use3DGlobe(options: HybridGlobeOptions = {}) {
+  const { autoPanSpeed = 1.8, easeFactor = 0.06 } = options;
+
   const [galleryWidth, setGalleryWidth] = useState(2000);
 
-  // 3D Globe Rotation Angles
-  const [rotX, setRotX] = useState(0);
-  const [rotY, setRotY] = useState(0);
-  // Zoom Scale (1.0 = Initial Scattered View, 0.45 = Unzoomed 3D Globe Bumi)
-  const [zoomScale, setZoomScale] = useState(1.0);
+  // Single Batched State Object to eliminate multi-setState re-render lag
+  const [transform, setTransform] = useState<TransformState>({
+    cameraX: 0,
+    cameraY: 0,
+    autoDriftX: 0,
+    rotX: 0,
+    rotY: 0,
+    zoomScale: 1.0
+  });
 
   const currentCameraRef = useRef({ x: 0, y: 0 });
   const autoDriftXRef = useRef(0);
@@ -173,9 +183,8 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
 
     // Continuous Animation Frame Loop
     const loop = () => {
-      // 1. Continuously accumulate rightward drift (autoPanSpeed = 2.0)
+      // 1. Continuously accumulate rightward drift (autoPanSpeed = 1.8)
       autoDriftXRef.current += autoPanSpeed;
-      setAutoDriftX(autoDriftXRef.current);
 
       const vmax = Math.max(window.innerWidth, window.innerHeight);
       const gWidth = vmax * 1.5;
@@ -202,10 +211,15 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
       currentRotY.current = lerp(currentRotY.current, targetRotY.current, easeFactor);
       currentZoom.current = lerp(currentZoom.current, targetZoom.current, 0.1);
 
-      setCamera({ x: currentCameraRef.current.x, y: currentCameraRef.current.y });
-      setRotX(currentRotX.current);
-      setRotY(currentRotY.current);
-      setZoomScale(currentZoom.current);
+      // Single batched state mutation per frame
+      setTransform({
+        cameraX: currentCameraRef.current.x,
+        cameraY: currentCameraRef.current.y,
+        autoDriftX: autoDriftXRef.current,
+        rotX: currentRotX.current,
+        rotY: currentRotY.current,
+        zoomScale: currentZoom.current
+      });
 
       rafId = requestAnimationFrame(loop);
     };
@@ -226,13 +240,13 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
   }, [autoPanSpeed, easeFactor]);
 
   return {
-    cameraX: camera.x,
-    cameraY: camera.y,
-    autoDriftX,
+    cameraX: transform.cameraX,
+    cameraY: transform.cameraY,
+    autoDriftX: transform.autoDriftX,
     galleryWidth,
-    rotX,
-    rotY,
-    zoomScale,
+    rotX: transform.rotX,
+    rotY: transform.rotY,
+    zoomScale: transform.zoomScale,
     setZoom,
     zoomIn,
     zoomOut,
