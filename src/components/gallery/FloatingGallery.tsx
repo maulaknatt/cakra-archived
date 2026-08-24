@@ -20,7 +20,7 @@ export const FloatingGallery: React.FC = () => {
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [sphereRadius, setSphereRadius] = useState(420);
+  const [sphereRadius, setSphereRadius] = useState(380);
 
   // Generate hybrid photos (scattered landscape + 3D globe earth)
   const hybridPhotos = useMemo(() => {
@@ -30,11 +30,11 @@ export const FloatingGallery: React.FC = () => {
   useEffect(() => {
     const handleResize = () => {
       const vMin = Math.min(window.innerWidth, window.innerHeight);
-      setSphereRadius(Math.max(280, vMin * 0.42));
+      setSphereRadius(Math.max(220, vMin * 0.38));
     };
 
     handleResize();
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     const timer = setTimeout(() => {
       setIsLoaded(true);
@@ -52,29 +52,29 @@ export const FloatingGallery: React.FC = () => {
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-[#F8F9FA] bg-grain-light select-none flex items-center justify-center">
       {/* Background Soft Glow Flares */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[750px] bg-gradient-to-tr from-red-500/10 via-amber-500/5 to-transparent rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] sm:w-[750px] sm:h-[750px] bg-gradient-to-tr from-red-500/10 via-amber-500/5 to-transparent rounded-full blur-[100px] sm:blur-[180px] pointer-events-none" />
 
       {/* Central Brand Title & Logo Emblem - Positioned BEHIND the Photos (z-0) */}
-      <div className="absolute inset-0 pointer-events-none z-0 flex flex-col items-center justify-center text-center p-6">
+      <div className="absolute inset-0 pointer-events-none z-0 flex flex-col items-center justify-center text-center p-4 sm:p-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="space-y-3 flex flex-col items-center justify-center drop-shadow-sm select-none"
+          className="space-y-2 sm:space-y-3 flex flex-col items-center justify-center drop-shadow-sm select-none"
         >
           {/* Main Title */}
-          <h1 className="text-6xl sm:text-8xl md:text-9xl font-extrabold font-display tracking-tight text-neutral-900 leading-none">
+          <h1 className="text-5xl sm:text-8xl md:text-9xl font-extrabold font-display tracking-tight text-neutral-900 leading-none">
             CAKRA
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-xl font-light font-sans text-neutral-600 tracking-wide max-w-md mx-auto">
+          <p className="text-xs sm:text-xl font-light font-sans text-neutral-600 tracking-wide max-w-xs sm:max-w-md mx-auto">
             "Merangkai Momen, Menyatukan Cerita"
           </p>
 
           {/* Cakra Logo with Circular Border */}
-          <div className="pt-3 flex items-center justify-center">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-slate-300/80 bg-white shadow-md p-2 flex items-center justify-center backdrop-blur-sm overflow-hidden transition-transform duration-300 hover:scale-105">
+          <div className="pt-2 sm:pt-3 flex items-center justify-center">
+            <div className="relative w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full border-2 border-slate-300/80 bg-white shadow-md p-1.5 sm:p-2 flex items-center justify-center backdrop-blur-sm overflow-hidden transition-transform duration-300 hover:scale-105">
               <img
                 src="/logo.png"
                 alt="Logo CAKRA CS"

@@ -58,19 +58,19 @@ export const FloatingPhoto: React.FC<FloatingPhotoProps> = ({
   const rotY = lerp(0, photo.globeRotY, zoomProgress);
   const rotZ = lerp(photo.landRotation, 0, zoomProgress);
 
-  // Responsive size classes
+  // Mobile-responsive size classes
   const getSizeClasses = (size?: string) => {
     switch (size) {
       case 'small':
-        return 'w-24 h-32 md:w-32 md:h-44';
+        return 'w-16 h-22 sm:w-24 sm:h-32 md:w-32 md:h-44';
       case 'large':
-        return 'w-36 h-48 md:w-48 md:h-64';
+        return 'w-24 h-32 sm:w-36 sm:h-48 md:w-48 md:h-64';
       case 'tall':
-        return 'w-28 h-44 md:w-36 md:h-56';
+        return 'w-18 h-28 sm:w-28 sm:h-44 md:w-36 md:h-56';
       case 'wide':
-        return 'w-44 h-32 md:w-56 md:h-40';
+        return 'w-28 h-20 sm:w-44 sm:h-32 md:w-56 md:h-40';
       default:
-        return 'w-32 h-40 md:w-40 md:h-52';
+        return 'w-20 h-28 sm:w-32 sm:h-40 md:w-40 md:h-52';
     }
   };
 
@@ -79,7 +79,7 @@ export const FloatingPhoto: React.FC<FloatingPhotoProps> = ({
       onClick={onClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`absolute -ml-16 -mt-20 cursor-pointer transition-all duration-300 ease-out group ${getSizeClasses(
+      className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-300 ease-out group ${getSizeClasses(
         photo.size
       )}`}
       style={{
@@ -93,7 +93,7 @@ export const FloatingPhoto: React.FC<FloatingPhotoProps> = ({
         willChange: 'transform, left, top'
       }}
     >
-      <div className="relative w-full h-full rounded-xl overflow-hidden bg-white border border-black/15 shadow-[0_10px_25px_rgba(0,0,0,0.18)] group-hover:border-black/40 group-hover:shadow-[0_25px_50px_rgba(0,0,0,0.35)] transition-all duration-300">
+      <div className="relative w-full h-full rounded-xl overflow-hidden bg-white border border-black/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] md:shadow-[0_10px_25px_rgba(0,0,0,0.18)] group-hover:border-black/40 group-hover:shadow-[0_25px_50px_rgba(0,0,0,0.35)] transition-all duration-300">
         {/* Photo Image */}
         <img
           src={photo.src}
@@ -103,11 +103,11 @@ export const FloatingPhoto: React.FC<FloatingPhotoProps> = ({
         />
 
         {/* Minimal Label Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3 flex flex-col justify-end pointer-events-none">
-          <span className="text-[9px] uppercase font-mono font-bold tracking-widest text-red-400">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-2 sm:p-3 flex flex-col justify-end pointer-events-none">
+          <span className="text-[8px] sm:text-[9px] uppercase font-mono font-bold tracking-widest text-red-400">
             {photo.event}
           </span>
-          <h4 className="text-xs font-bold font-heading text-white truncate">
+          <h4 className="text-[10px] sm:text-xs font-bold font-heading text-white truncate">
             {photo.title}
           </h4>
         </div>
