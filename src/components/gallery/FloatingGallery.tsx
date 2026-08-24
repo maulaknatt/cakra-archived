@@ -74,10 +74,10 @@ export const FloatingGallery: React.FC = () => {
 
           {/* Cakra Logo with Circular Border */}
           <div className="pt-3 flex items-center justify-center">
-            <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-red-600/40 bg-white/90 shadow-md p-2 flex items-center justify-center backdrop-blur-sm overflow-hidden">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-slate-300/80 bg-white shadow-md p-2 flex items-center justify-center backdrop-blur-sm overflow-hidden transition-transform duration-300 hover:scale-105">
               <img
                 src="/logo.png"
-                alt="Logo CAKRA"
+                alt="Logo CAKRA CS"
                 className="w-full h-full object-contain rounded-full"
                 onError={(e) => {
                   // Fallback to SVG emblem vector if logo.png doesn't exist
