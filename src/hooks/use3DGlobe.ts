@@ -40,11 +40,11 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
   }, []);
 
   const zoomIn = useCallback(() => {
-    setZoom(targetZoom.current + 0.25);
+    setZoom(targetZoom.current + 0.3);
   }, [setZoom]);
 
   const zoomOut = useCallback(() => {
-    setZoom(targetZoom.current - 0.25);
+    setZoom(targetZoom.current - 0.3);
   }, [setZoom]);
 
   const resetZoom = useCallback(() => {
@@ -52,7 +52,7 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
   }, [setZoom]);
 
   const toggle3DGlobe = useCallback(() => {
-    if (targetZoom.current <= 0.6) {
+    if (targetZoom.current <= 0.65) {
       setZoom(1.0); // Switch to initial scattered view
     } else {
       setZoom(0.48); // Unzoom into 3D Globe Earth
@@ -152,8 +152,9 @@ export function use3DGlobe(options: HybridGlobeOptions = {}) {
       } else if (e.touches.length === 2 && initialPinchDist > 0) {
         // 3. Pinch to Zoom
         const dist = getTouchDistance(e.touches);
-        const scaleFactor = dist / initialPinchDist;
-        targetZoom.current = clamp(initialPinchZoom * scaleFactor, 0.45, 1.6);
+        const ratio = dist / initialPinchDist;
+        const deltaZoom = (ratio - 1) * 1.2;
+        targetZoom.current = clamp(initialPinchZoom + deltaZoom, 0.45, 1.6);
       }
     };
 

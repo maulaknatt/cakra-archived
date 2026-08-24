@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { Plus, Minus, Globe } from 'lucide-react';
 import { photosData } from '../../data/photos';
 import { generateHybridLayout } from '../../utils/random';
 import { use3DGlobe } from '../../hooks/use3DGlobe';
@@ -15,7 +16,10 @@ export const FloatingGallery: React.FC = () => {
     galleryWidth,
     rotX,
     rotY,
-    zoomScale
+    zoomScale,
+    zoomIn,
+    zoomOut,
+    toggle3DGlobe
   } = use3DGlobe({ autoPanSpeed: 2.0 });
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -127,6 +131,31 @@ export const FloatingGallery: React.FC = () => {
             />
           ))}
         </div>
+      </div>
+
+      {/* Sleek Floating Zoom Controls for Mobile & Touch Devices */}
+      <div className="fixed bottom-6 right-6 z-30 flex flex-col gap-2.5 pointer-events-auto">
+        <button
+          onClick={zoomIn}
+          aria-label="Zoom In"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200 shadow-md text-neutral-800 flex items-center justify-center hover:bg-white active:scale-90 transition-all duration-200"
+        >
+          <Plus className="w-5 h-5" />
+        </button>
+        <button
+          onClick={zoomOut}
+          aria-label="Zoom Out"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200 shadow-md text-neutral-800 flex items-center justify-center hover:bg-white active:scale-90 transition-all duration-200"
+        >
+          <Minus className="w-5 h-5" />
+        </button>
+        <button
+          onClick={toggle3DGlobe}
+          aria-label="Toggle 3D Globe View"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200 shadow-md text-neutral-800 flex items-center justify-center hover:bg-white active:scale-90 transition-all duration-200"
+        >
+          <Globe className="w-5 h-5" />
+        </button>
       </div>
 
       {/* Lightbox Modal Viewer */}
